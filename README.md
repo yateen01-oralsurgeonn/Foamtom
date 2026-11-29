@@ -69,9 +69,15 @@ brush rather than the palm, such as fingertip tracking or a brightly coloured br
 test page (`debug/tracking-debug.html`, development only) and the measured results
 (`docs/review/TRACKING-TEST-RESULTS.md`, sections 10 and 11) are in this repo for that work.
 
-Then: spoken "small circles" reminders with pictures, Marathi and Hindi voices, short trials with
-families of young patients (with the parents' consent), and a printable brushing chart that pairs
-with the Monster Book.
+The first family trial added two more. A 6-year-old brushed for the full two minutes and
+wanted to play again, but understood the English voice only partly until her parent explained
+it, so the next voice will be slower and simpler, with Marathi and Hindi versions. Her parent
+asked about the front teeth: the game now says "Front teeth too!" on the upper-left and
+lower-right turns, and Dr. Yatin is testing whether the front teeth need a turn of their own.
+
+Then: spoken "small circles" reminders with pictures, short trials with families of young
+patients (with the parents' consent), and a printable brushing chart that pairs with the Monster
+Book.
 
 ## Third-party and pre-existing work
 
