@@ -15,8 +15,8 @@ rules hold.
 An AI assistant (Claude) helped me put my rules into steering files, reviewed the specs and
 ran the Kiro CLI for me; every spec and every line of code was written by Kiro.
 
-**In numbers (14-26 Nov 2026):** 5 steering files · 5 specs (68 requirements, 95 tasks) ·
-3 agent hooks · 684 tests in 84 files (38 files use property-based tests) · 219 commits, 160 of them
+**In numbers (14-29 Nov 2026):** 5 steering files · 5 specs (70 requirements, 103 tasks) ·
+3 agent hooks · 757 tests in 89 files (40 files use property-based tests) · 242 commits, 177 of them
 labelled as Kiro's work · Kiro CLI for almost every run, the Kiro IDE for the README task and to
 watch the hooks fire.
 
