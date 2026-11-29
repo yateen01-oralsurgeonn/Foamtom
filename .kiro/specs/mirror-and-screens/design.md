@@ -227,7 +227,7 @@ Every row has a mark (section 1.1). "Mark" is the mark of the requirements in th
 | `src/audio/sounds.ts` | new, pure | needed for the video | `SOUNDS` data, `envelopeGainAt(spec, ms)`, `EFFECT_PEAK_GAIN`, `CUE_GAP_MS`. | 10.2 to 10.5 |
 | `src/audio/sound-player.ts` | new | needed for the video | `createSoundPlayer()`: `unlock()`, `play(id, delayMs)`, `stop()`. Web Audio, no timer. | 10.1, 10.7, 10.8 |
 | `src/audio/audio-kit.ts` | new | needed for the video | `createAudioKit()`: one speaker and one player; one `unlock()` and one `stop()` for both. | 10.7, 7.9 |
-| `src/audio/lines.ts` | changed | needed for the video; `rare-invite` is later (req 8) | Adds two lines: `end-close`, `rare-invite`. The seven existing lines are not touched. | 9.2, 8.1, 14.2, 14.3 |
+| `src/audio/lines.ts` | changed | needed for the video; `rare-invite` is later (req 8) | Adds two lines: `end-close`, `rare-invite`. Of the seven existing lines, only the texts of `zone-upper-left` and `zone-lower-right` change (29 Nov 2026, Dr. Yatin: " Front teeth too!" added); no line is added for this. | 9.2, 8.1, 14.2, 14.3 |
 | `src/audio/speaker.ts` | changed | needed for the video | Adds `TextSpeaker { sayText(text) }` and returns `Speaker & TextSpeaker` from `createBrowserSpeaker`. `Speaker`, `silentSpeaker`, `rampGain`, constants unchanged. | 7.4 |
 | `src/ui/session-screen.ts` | changed | needed for the video | Uses `title-panel`, `mirror-frame`, `monster-art`; `paint(view, zoneEnd?)` gets an optional second argument; `showStart()` also paints the frame as `off`. Class names `.zone`, `.zone--active`, `.big-button`, `.caption` stay. | 3, 4, 6 |
 | `src/ui/end-card.ts` | changed | needed for the video | Two lines, two buttons, outcome classes, `unhide()`. | 9 |
@@ -1128,8 +1128,9 @@ stops and the line goes to Dr. Yatin first (req 14.1).
 | 22 "Monsters hide on your teeth" (28 Nov 2026) | `DISPLAY_TEXT['step-monsters']` (shown) |
 | 23 "Brush them away!" (28 Nov 2026) | `DISPLAY_TEXT['step-away']` (shown) |
 
-- **Existing lines (req 14.2).** `start`, the four `zone-` lines, `smoke` and `end` are not edited.
-  `tests/existing-lines-pinned.test.ts` holds their exact `text` and `caption`.
+- **Existing lines (req 14.2).** `start`, the four `zone-` lines, `smoke` and `end` are not edited,
+  except `zone-upper-left` and `zone-lower-right`, whose texts Dr. Yatin changed on 29 Nov 2026
+  (" Front teeth too!" added). `tests/existing-lines-pinned.test.ts` holds their exact `text` and `caption`.
 - **New spoken lines (req 14.3).** `end-close` and `rare-invite` are added to `lines.ts` with a
   caption each, so the existing `tests/lines.test.ts` covers them without being edited.
 - **New guard (req 14.4).** `tests/new-text-guard.test.ts` checks every row of `DISPLAY_TEXT`,

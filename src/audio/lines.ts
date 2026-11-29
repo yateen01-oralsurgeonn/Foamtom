@@ -19,8 +19,8 @@ export const LINES: readonly VoiceLine[] = [
   },
   {
     id: 'zone-upper-left',
-    text: 'A ghoul is hiding upper left!',
-    caption: 'A ghoul is hiding upper left!',
+    text: 'A ghoul is hiding upper left! Front teeth too!',
+    caption: 'A ghoul is hiding upper left! Front teeth too!',
   },
   {
     id: 'zone-lower-left',
@@ -29,8 +29,8 @@ export const LINES: readonly VoiceLine[] = [
   },
   {
     id: 'zone-lower-right',
-    text: 'A ghoul is hiding lower right!',
-    caption: 'A ghoul is hiding lower right!',
+    text: 'A ghoul is hiding lower right! Front teeth too!',
+    caption: 'A ghoul is hiding lower right! Front teeth too!',
   },
   {
     id: 'smoke',

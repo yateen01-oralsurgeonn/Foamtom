@@ -11,6 +11,9 @@ Where a rule is marked **[TO CONFIRM]**, ask before building on it.
 - A full brush is **2 minutes**.
 - Split into **4 zones x 30 seconds**: upper left, upper right, lower left, lower right.
   Front teeth are brushed as part of the zones on either side.
+- The game says 'Front teeth too!' at the start of the upper-left and lower-right
+  turns, where the brush crosses the front teeth (added 29 Nov 2026, Dr. Yatin, from family-trial
+  feedback). This is a reminder only: the camera does not check the front teeth.
 - Zones are **rough areas of the mouth** (side + upper/lower), not single teeth.
   The game must never claim it can see individual teeth.
 - Zone order: upper right, upper left, lower left, lower right.

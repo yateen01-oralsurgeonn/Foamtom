@@ -116,7 +116,7 @@ Modules matching `structure.md`. One concept per file, kebab-case names.
 | `src/ui/game-loop.ts` | The only timer. Inputs: a clock (`now()`), a scheduler, a `SignalSource`, a visibility source, a wake-lock helper, and callbacks for "state changed", "ended" and "dropped". Emits one tick per whole second of visible elapsed time, catching up if a callback is late. Pauses when hidden; drops the session after 60 s hidden; asks for the wake lock at start and releases it at end or when hidden. |
 | `src/ui/session-screen.ts` | Start button, monster over the active zone, countdown, caption. Paints `toView(state)`. No camera preview in this spec. |
 | `src/ui/end-card.ts` | The session's four monsters, closing line, one button back to the start screen. |
-| `src/audio/lines.ts` | Voice line table: `{ id, text, caption }`. Every line has a caption. Zone announcements and all spoken instructions live here. |
+| `src/audio/lines.ts` | Voice line table: `{ id, text, caption }`. Every line has a caption. Zone announcements and all spoken instructions live here. Design note (29 Nov 2026, req 4.6): the brush crosses the front teeth when it moves from upper right to upper left and from lower left to lower right, so only `zone-upper-left` and `zone-lower-right` end with " Front teeth too!" in both `text` and `caption`. The line ids, `toView`, the zones, the order and the timers do not change. |
 | `src/audio/speaker.ts` | Plays a line: a clip if present, else a local Web Speech voice, else caption only. Contains the pure `rampGain(msSinceStart)` used for the gentle volume ramp. |
 | `src/main.ts` | Wiring only. |
 

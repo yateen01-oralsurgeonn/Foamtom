@@ -132,6 +132,13 @@ loud sounds.
 4.5 Every voice line SHALL live in one table (`src/audio/lines.ts`) alongside its caption
 text, so that captions are always available for every line.
 
+4.6 THE spoken and captioned zone lines for `zone-upper-left` and `zone-lower-right` SHALL
+be exactly "A ghoul is hiding upper left! Front teeth too!" and "A ghoul is hiding lower
+right! Front teeth too!" (text and caption identical; added 29 Nov 2026, Dr. Yatin, from
+family-trial feedback; prompt v01). The other two zone lines SHALL NOT contain "Front
+teeth too!". This is a reminder only: no line says or suggests that the camera saw the
+front teeth, that they were missed, or anything medical, and requirement 3.4 stays true
+(no separate front-teeth zone, no new timer, no new line id).
 ---
 
 ### 5. Brushing signal contract

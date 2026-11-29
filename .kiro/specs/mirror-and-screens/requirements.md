@@ -629,8 +629,10 @@ Nov 2026. A line added later is not final until he approves it. WHEN he changes 
 section and the code SHALL be updated to match.
 
 14.2 THE seven existing lines in `src/audio/lines.ts` (`start`, the four `zone-` lines,
-`smoke`, `end`) SHALL NOT change. A test SHALL pin their exact text and caption
-(requirement 15.7).
+`smoke`, `end`) SHALL NOT change, EXCEPT that on 29 Nov 2026 Dr. Yatin changed
+`zone-upper-left` to "A ghoul is hiding upper left! Front teeth too!" and `zone-lower-right`
+to "A ghoul is hiding lower right! Front teeth too!" (front-teeth reminder, prompt v01).
+A test SHALL pin their exact text and caption, with these two new texts (requirement 15.7).
 
 14.3 EVERY new spoken line SHALL have a caption and, except the twelve monster names
 (requirement 7.4), SHALL be added to `src/audio/lines.ts`, so that the existing wording
@@ -947,6 +949,14 @@ listed because they were approved (19 Nov 2026) and are unchanged. "Spoken" mean
 | 21 | Pick up your brush | Shown (not spoken). Dr. Yatin, 28 Nov 2026 | Title screen, how-to strip, step 1, beside the toothbrush icon (requirement 17.2). |
 | 22 | Monsters hide on your teeth | Shown (not spoken). Dr. Yatin, 28 Nov 2026 | Title screen, how-to strip, step 2, beside the monster-on-a-tooth icon (requirement 17.2). |
 | 23 | Brush them away! | Shown (not spoken). Dr. Yatin, 28 Nov 2026 | Title screen, how-to strip, step 3, beside the smoke-and-sparkle icon (requirement 17.2). |
+
+Two of the existing seven lines have new texts, approved by Dr. Yatin. They are not new rows,
+so the count of approved lines does not change (requirement 14.2):
+
+| Line id | Text | Where it is shown |
+|---------|------|-------------------|
+| `zone-upper-left` | A ghoul is hiding upper left! Front teeth too! (changed 29 Nov 2026, Dr. Yatin) | Spoken and captioned at the start of the upper-left turn. |
+| `zone-lower-right` | A ghoul is hiding lower right! Front teeth too! (changed 29 Nov 2026, Dr. Yatin) | Spoken and captioned at the start of the lower-right turn. |
 
 Rows 20 to 23 were added on 28 Nov 2026 (Decision 11). They are in `DISPLAY_TEXT` under the ids
 `subtitle`, `step-brush`, `step-monsters` and `step-away`. The tab title, the link preview

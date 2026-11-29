@@ -6,9 +6,11 @@ import { getLine } from '../src/audio/lines';
 const PINNED: ReadonlyArray<readonly [string, string]> = [
   ['start', 'Tap to brush for two minutes!'],
   ['zone-upper-right', 'A ghoul is hiding upper right!'],
-  ['zone-upper-left', 'A ghoul is hiding upper left!'],
+  // changed 29 Nov 2026 by Dr. Yatin: front-teeth reminder (prompt v01)
+  ['zone-upper-left', 'A ghoul is hiding upper left! Front teeth too!'],
   ['zone-lower-left', 'A ghoul is hiding lower left!'],
-  ['zone-lower-right', 'A ghoul is hiding lower right!'],
+  // changed 29 Nov 2026 by Dr. Yatin: front-teeth reminder (prompt v01)
+  ['zone-lower-right', 'A ghoul is hiding lower right! Front teeth too!'],
   ['smoke', 'Keep brushing! Brush the smoke away!'],
   ['end', 'Well done! Two minutes of brushing!'],
 ];
@@ -20,6 +22,19 @@ describe('existingLinesPinned', () => {
       expect(line, id).toBeDefined();
       expect(line?.text, `${id} text`).toBe(words);
       expect(line?.caption, `${id} caption`).toBe(words);
+    }
+  });
+
+  it('only zone-upper-left and zone-lower-right say "Front teeth too!"', () => {
+    const withReminder = ['zone-upper-left', 'zone-lower-right'];
+    const without = ['zone-upper-right', 'zone-lower-left'];
+    for (const id of withReminder) {
+      expect(getLine(id)?.text, `${id} text`).toContain('Front teeth too!');
+      expect(getLine(id)?.caption, `${id} caption`).toContain('Front teeth too!');
+    }
+    for (const id of without) {
+      expect(getLine(id)?.text, `${id} text`).not.toContain('Front teeth too!');
+      expect(getLine(id)?.caption, `${id} caption`).not.toContain('Front teeth too!');
     }
   });
 

@@ -147,6 +147,13 @@ and are wired into the game in task 14.
   - _Requirements: 8.4, 9.4, 10.6, 10.9, 15.5_
   - Test file: `tests/integration.test.ts`, `tests/session.test.ts` (only if needed)
 
+- [x] 15. **Front-teeth reminder in two zone lines (29 Nov 2026, Dr. Yatin; prompt v01)**
+  - [x] 15.1 In `src/audio/lines.ts` change only the `text` and `caption` of `zone-upper-left` and `zone-lower-right` to "A ghoul is hiding upper left! Front teeth too!" and "A ghoul is hiding lower right! Front teeth too!". Same ids, no new lines
+  - [x] 15.2 Update the two pinned texts in `tests/existing-lines-pinned.test.ts` with the comment "changed 29 Nov 2026 by Dr. Yatin: front-teeth reminder (prompt v01)", and add a test that exactly these two zone lines contain "Front teeth too!" and the other two do not
+  - [x] 15.3 Run `npm run test:run` and `npm run build`: both pass
+  - _Requirements: 3.4, 4.1, 4.6_
+  - Test file: `tests/existing-lines-pinned.test.ts`
+
 ---
 
 Later specs, not in this file: `hand-tracking`, `mirror-and-screens`, `parent-screen`.
