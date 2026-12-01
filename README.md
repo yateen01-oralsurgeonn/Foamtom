@@ -1,5 +1,15 @@
 # Foamtom: The Haunted Mirror
 
+[![Tests and deploy](https://github.com/yateen01-oralsurgeonn/Foamtom/actions/workflows/pages.yml/badge.svg)](https://github.com/yateen01-oralsurgeonn/Foamtom/actions/workflows/pages.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
+**[Play now](https://yateen01-oralsurgeonn.github.io/Foamtom/)** ·
+**[Demo video](https://youtu.be/51kjUYiEgPs)** ·
+**[For judges](#for-judges-where-the-evidence-is)**
+
+<p align="center"><img src="docs/screenshots/foamtom-demo.gif" width="300"
+alt="Foamtom in camera mode: a cavity monster turns to smoke while the player brushes, and the next monster arrives"></p>
+
 A free browser game for children aged 5 to 9. Cute-spooky cavity monsters hide over four
 parts of the mouth. The child brushes for two minutes, one part at a time, and each
 monster dissolves into smoke as the child keeps brushing during its turn. The game speaks
@@ -13,6 +23,15 @@ Brush for two minutes. Don't forget the back teeth. Brush morning and night.
 
 The game uses the front camera, when the player allows it, to see whether a hand is brushing at the mouth. When the camera is not allowed or not available, the game works in guided-timer mode: a
 two-minute timer walks through four parts of the mouth, 30 seconds each.
+
+## Screenshots
+
+| Start | A monster over the zone | Brushing turns it to smoke | The end and the Monster Book |
+|---|---|---|---|
+| <img src="docs/screenshots/01-title.png" width="200" alt="Title screen with the Brush! button"> | <img src="docs/screenshots/02-monster.png" width="200" alt="Camera mode with the Sugar Sprite monster over the upper-left zone"> | <img src="docs/screenshots/03-smoke.png" width="200" alt="The defeated monster dissolving into smoke"> | <img src="docs/screenshots/04-end-book.png" width="200" alt="End screen showing all four defeated monsters"> |
+
+Pictures from a real game on a laptop webcam. The player is Dr. Yatin, an adult; no child
+appears in any picture or video of this project.
 
 ## Privacy
 
@@ -28,6 +47,32 @@ other websites.
 - It works in a phone browser and on a computer with a webcam.
 - A full game is two minutes.
 - The Monster Book and the Grown-ups screen fill up after a few games.
+
+## For judges: where the evidence is
+
+- **Try it:** the play link above. No login. Refuse the camera to see guided-timer mode.
+- **What it does for children:** two minutes, every part of the mouth, morning and night,
+  taught by a game a 5-year-old can play alone. The dentist's rules are in
+  `.kiro/steering/dental-rules.md`.
+- **How Kiro was used:** `.kiro/steering/` (5 files), `.kiro/specs/` (5 specs),
+  `.kiro/hooks/` (3 hooks), the prompts sent to the Kiro CLI, one file per task, in
+  `docs/review/kiro-prompts/`, and the full story in `docs/hackathon/07-how-we-used-kiro.md`.
+- **Quality:** the automated tests (see the table below) run on every push before the site is
+  published (`.github/workflows/pages.yml`).
+- **Design:** the screenshots above, and the demo video.
+- **Honest limits:** what the camera can and cannot do was measured, not guessed. See the
+  table below and `docs/review/TRACKING-TEST-RESULTS.md`.
+- **Privacy:** the "Privacy" section above, and `.kiro/steering/kid-safety-privacy.md`.
+
+## Measured results and honest limits
+
+| What was measured | Result | Record |
+|---|---|---|
+| Automated tests | 757 tests in 89 files pass. They run on every push, before the site is published. | `.github/workflows/pages.yml` |
+| First visit on the live site (27 Nov 2026) | Camera mode on 10 Mbit/s and faster. At 5 Mbit/s the models take about 18 s, so the game starts in guided-timer mode. On Dr. Yatin's phone, mobile data, empty cache: ready about 4-6 s after the tap. | `docs/review/COLDSTART-TEST.md` |
+| Which side of the mouth is brushed | The palm position gets the side right when the hand is on the same side (11 of 12 and 12 of 12 in two runs) but wrong every time the hand crosses the face (0 of 12). Per-child calibration did not fix it (2 valid calibration runs). So the game does not check sides. | `docs/review/TRACKING-TEST-RESULTS.md`, sections 9 and 10 |
+| Small circles or scrubbing | Not told apart in 3 runs (circles read correctly at most 4 of 12 times). So the game teaches small circles but does not check them. | `docs/review/TRACKING-TEST-RESULTS.md`, section 11 |
+| First family trial (29 Nov 2026) | One child, age 6: brushed the full two minutes, wanted to play again, understood the English voice only partly. | "What's next" below |
 
 ## Run it
 
@@ -57,6 +102,7 @@ every line of code.
 - `.kiro/specs/` holds five specs: core-brushing-loop, hand-tracking, mirror-and-screens,
   parent-screen and video-title-card.
 - `.kiro/hooks/` holds three hooks. They only report; they never change code.
+- `docs/review/kiro-prompts/` holds the prompts sent to the Kiro CLI, one file per task.
 - `docs/hackathon/07-how-we-used-kiro.md` tells the full story.
 
 An AI assistant (Claude) helped put the rules into steering files, reviewed the specs and ran the Kiro CLI; every spec and every line of code was written by Kiro.
